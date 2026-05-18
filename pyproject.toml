@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reading-wrapped"
+version = "0.1.0"
+description = "Spotify Wrapped for your Kindle — one command to visualise your year in reading."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "nord342" }]
+requires-python = ">=3.10"
+keywords = ["kindle", "reading", "highlights", "wrapped", "ebooks"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "typer[all]>=0.12",
+    "rich>=13",
+]
+
+[project.urls]
+Homepage = "https://github.com/nord342/reading-wrapped"
+Repository = "https://github.com/nord342/reading-wrapped"
+
+[project.scripts]
+reading-wrapped = "reading_wrapped.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reading_wrapped"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
